@@ -1,0 +1,94 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: PEPSI222_DCM_METADATA
+targets:
+  PEPSI222_DCM_cicd:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_CICD
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: cicd
+  PEPSI222_DCM_METADATA:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_DCM_PROJECT
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: dcm_project
+  PEPSI222_DCM_dev:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_DEV
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: dev
+  PEPSI222_DCM_main:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_MAIN
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: main
+  PEPSI222_DCM_qa:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_QA
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: qa
+templating:
+  defaults:
+    project_owner_role: pseudo_ACCOUNTADMIN
+    warehouse: github_cicd_demo_wh
+  configurations:
+    cicd:
+      environment: cicd
+      env_suffix: _cicd
+      database: PEPSI222_DEVOPS_DB_cicd
+      schemas:
+      - UTILITI
+      project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_CICD
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    dcm_project:
+      environment: dcm_project
+      env_suffix: _dcm_project
+      database: PEPSI222_CICD_METADATA
+      schemas:
+      - DCM_CONFIG
+      project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_DCM_PROJECT
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: true
+    dev:
+      environment: dev
+      env_suffix: _dev
+      database: PEPSI222_DEVOPS_DB_dev
+      schemas:
+      - UTILITI
+      project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_DEV
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    main:
+      environment: main
+      env_suffix: _main
+      database: PEPSI222_DEVOPS_DB_main
+      schemas:
+      - UTILITI
+      project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_MAIN
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    qa:
+      environment: qa
+      env_suffix: _qa
+      database: PEPSI222_DEVOPS_DB_qa
+      schemas:
+      - UTILITI
+      project_name: PEPSI222_CICD_METADATA.DCM_CONFIG.DCM_PEPSI222_QA
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
